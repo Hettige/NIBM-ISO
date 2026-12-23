@@ -57,7 +57,7 @@ export async function requireUser(req: Request, _res: Response, next: NextFuncti
      WHERE s.token_hash=? AND s.expires_at>? AND u.active=1`, [sha(token), Date.now()]);
   if (!row) fail(401, 'Please sign in.');
   req.user = toUser(row);
-  if (req.user.mustChange && !req.path.startsWith('/auth/')) fail(403, 'Change your temporary password first.');
+  if (req.user.mustChange && !req.originalUrl.startsWith('/api/auth/')) fail(403, 'Change your temporary password first.');
   next();
 }
 
