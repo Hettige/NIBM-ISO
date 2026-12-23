@@ -116,7 +116,6 @@ See *Which notifications are emailed* below.
 
 - `npm run dev:api` and `npm run dev:web` — live reload (web on http://localhost:5173)
 - `npm run typecheck`
-- `npm test` — API tests; needs MySQL running, uses a throw-away `nibm_iso_test` database
 
 ## Hosting on a server
 
