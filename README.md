@@ -67,8 +67,7 @@ start**: only `admin` is created and it must change its password at first sign-i
 - **In the app:** bell menu, pop-up alerts, a notification centre, and optional desktop alerts.
 - **Reminders:** checked hourly for tasks due within three days, due today, or overdue.
 - **Internal mail:** inbox, starred, sent and trash, several recipients, department broadcast, forward and attachments.
-- **Email copies (optional):** off until you set the `SMTP_*` values in `.env` and restart. Each person adds an
-  address under Account settings. The administrator can send a test and see the delivery log under *Email delivery*.
+- **Email copies (optional):** off until you add a mail account; see *Email setup* below.
 
 ## Reports, filters and calendar
 
@@ -84,6 +83,35 @@ Assigned → accepted (in progress) → submitted → confirmed (completed).
 An assignee may decline with a reason; a reviewer may return or cancel with a reason.
 Nobody can confirm their own work. Every step is recorded in the task history and the audit trail.
 
+## Email setup (optional)
+
+Email is off until you give the application a mail account. Without it everything else works, including in-app
+notifications and internal mail.
+
+1. Open the `.env` file in the project folder with Notepad. `start.bat` creates it on the first run.
+2. Fill in your mail account. This is a Gmail example:
+
+   ```ini
+   SMTP_HOST=smtp.gmail.com
+   SMTP_PORT=587
+   SMTP_USER=youraddress@gmail.com
+   SMTP_PASSWORD=your-16-letter-app-password
+   MAIL_FROM=youraddress@gmail.com
+   APP_URL=http://localhost:4000
+   ```
+
+3. Gmail needs an [app password](https://myaccount.google.com/apppasswords), not your normal password. Turn on
+   2-Step Verification first. Other providers give you their own host, port and password.
+4. Restart the application (close the window and run `start.bat` again).
+5. Sign in as `admin`, add your email under *Account settings*, then open *Email delivery* and press
+   **Send me a test**. If it fails, the error is shown in the delivery log on the same page.
+
+On a hosted server, set `APP_URL` to your own `https://` address so that the links in emails work.
+Some hosting providers block outgoing SMTP ports, so always send a test. Never commit or share your `.env` file.
+
+Each person receives email only if their account has an address and *Email me my notifications* is ticked.
+See *Which notifications are emailed* below.
+
 ## Development
 
 - `npm run dev:api` and `npm run dev:web` — live reload (web on http://localhost:5173)
@@ -95,12 +123,11 @@ Nobody can confirm their own work. Every step is recorded in the task history an
 1. Install Node.js 24 and MySQL 8. Create a MySQL user for this application only, with its own password.
 2. Copy the project, without `node_modules`, `.env` and `uploads`, then run `npm install` and `npm run build`.
 3. Create `.env` with: the database user, `DEMO_DATA=0` (before the first start), `APP_URL=https://your-address`
-   and the `SMTP_*` values.
+   and the `SMTP_*` values (see *Email setup*).
 4. Put a reverse proxy with an HTTPS certificate (Caddy, nginx or IIS) in front of `http://127.0.0.1:4000`.
 5. Keep `npm start` running as a service, and back up the database and the `uploads` folder.
 
 ### Which notifications are emailed
 
 Task assignments, progress and comments, annual plan tasks, internal messages, new, changed or cancelled events,
-and due-date reminders. A person receives them only when email is configured, their account has an email address
-and *Email me my notifications* is ticked. Some hosts block outgoing SMTP ports, so send a test after setup.
+and due-date reminders.
